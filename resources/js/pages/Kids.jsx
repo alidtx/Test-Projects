@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import Products from '../components/Products';
-import { extractApiArray } from '../utils/api';
+import { extractApiArray, getApiUrl } from '../utils/api';
 
 const Kids = () => {
     const [products, setProducts] = useState([]);
@@ -12,7 +12,7 @@ const Kids = () => {
         let isMounted = true;
         const fetchData = async () => {
             try {
-                const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/api/category/child`);
+                const res = await axios.get(getApiUrl('/api/category/child'));
                 if (isMounted) {
                     const sorted = extractApiArray(res.data).sort((a, b) => parseInt(b.reviews) - parseInt(a.reviews))
                     setProducts(sorted);

@@ -13,3 +13,12 @@ export const extractApiArray = (payload) => {
 
   return [];
 };
+
+export const getProductId = (product) => product?._id ?? product?.id ?? null;
+
+const baseUrl = import.meta.env.VITE_BASE_URL?.trim() || "";
+
+export const getApiUrl = (path) => {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${baseUrl}${normalizedPath}`;
+};
