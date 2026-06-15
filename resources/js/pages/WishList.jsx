@@ -5,6 +5,7 @@ import { Empty, Error, Loading } from '../components/Loading';
 import { useWishList } from '../context/WishListContext';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
+import { extractApiArray } from '../utils/api';
 
 const WishList = () => {
     const [products, setProducts] = useState([]);
@@ -30,7 +31,7 @@ const WishList = () => {
                         setProducts([]);
                         setError(null);
                     } else {
-                        setProducts(res.data);
+                        setProducts(extractApiArray(res.data));
                         setError(null);
                     }
                     setLoading(false);

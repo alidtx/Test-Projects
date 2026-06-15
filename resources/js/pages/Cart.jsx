@@ -4,6 +4,7 @@ import { Empty, Error, Loading } from '../components/Loading';
 import empty from "../assets/empty.png";
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { extractApiArray } from '../utils/api';
 
 const Cart = () => {
     const [products, setProducts] = useState([]);
@@ -32,7 +33,7 @@ const Cart = () => {
                         setProducts([]);
                         setError(null);
                     } else {
-                        setProducts(res.data);
+                        setProducts(extractApiArray(res.data));
                         setError(null);
                     }
                     setLoading(false);
@@ -187,5 +188,4 @@ const Cart = () => {
 };
 
 export default Cart;
-
 

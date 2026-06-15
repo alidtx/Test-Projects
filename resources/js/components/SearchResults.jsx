@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Error, Loading } from './Loading';
 import Products from './Products';
+import { extractApiArray } from '../utils/api';
 
 const SearchResults = () => {
     const [products, setProducts] = useState([]);
@@ -17,11 +18,12 @@ const SearchResults = () => {
             try {
                 const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/api/products/search?q=${encodeURIComponent(search)}`);
                 if (isMounted) {
+                    const items = extractApiArray(res.data);
                     if (search.includes('women')) {
-                        const data = res.data.filter(elem => elem.category === 'women');
+                        const data = items.filter(elem => elem.category === 'women');
                         setProducts(data);
                     } else {
-                        setProducts(res.data.slice(0, 50));
+                        setProducts(items.slice(0, 50));
                     }
                     setLoading(false);
                 }

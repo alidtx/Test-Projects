@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Error, Loading } from './Loading';
 import HorSlider from './HorSlider';
+import { extractApiArray } from '../utils/api';
 
 const Similar = ({ gender, id }) => {
     const [products, setProducts] = useState([]);
@@ -14,7 +15,7 @@ const Similar = ({ gender, id }) => {
             try {
                 const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/api/category/${gender}`);
                 if (isMounted) {
-                    const sliced = res.data.slice(0, 15);
+                    const sliced = extractApiArray(res.data).slice(0, 15);
                     const filtered = sliced.filter(elem => elem._id != id)
                     setProducts(filtered);
                     setLoading(false);

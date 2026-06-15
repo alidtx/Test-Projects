@@ -62,7 +62,9 @@ export const Brands = () => {
 
   return (
     <div className="flex flex-col items-center my-16 w-full">
-      <p className="prose prose-2xl font-bold mb-6">Best Sellers</p>
+      <p className="mb-6 text-3xl font-bold tracking-tight text-slate-900">
+        Best Sellers
+      </p>
       <div className="flex flex-wrap justify-center">
         {data.map((elem, id) => (
           <div

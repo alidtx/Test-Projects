@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import Products from '../components/Products';
+import { extractApiArray } from '../utils/api';
 
 const Women = () => {
     const [products, setProducts] = useState([]);
@@ -13,7 +14,7 @@ const Women = () => {
             try {
                 const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/api/category/women`);
                 if (isMounted) {
-                    const sorted = res.data.sort((a, b) => parseInt(b.reviews) - parseInt(a.reviews))
+                    const sorted = extractApiArray(res.data).sort((a, b) => parseInt(b.reviews) - parseInt(a.reviews))
                     setProducts(sorted);
                     setLoading(false);
                 }
