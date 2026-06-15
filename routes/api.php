@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProductController;
-//use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Route; //that was missing in the original code
 
 Route::get('/products', [ProductController::class, 'getProducts']);
 Route::get('/product/{id}', [ProductController::class, 'getProduct']);
